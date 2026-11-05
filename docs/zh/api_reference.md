@@ -148,7 +148,7 @@ int ocf_get(struct req_context *cxt);
 
 | 参数名 | 数据类型                 | 参数类型 | 描述          |
 |-----|----------------------|------|-------------|
-| ctx | struct req_context * | 入参   | 请参见4.3结构体章节 |
+| ctx | struct req_context * | 入参   | 请参见[结构体章节](#结构体) |
 
 **返回值<a name="section12583712162411"></a>**
 
@@ -176,7 +176,7 @@ int ocf_put(struct req_context *cxt);
 
 | 参数名 | 数据类型                 | 参数类型 | 描述          |
 |-----|----------------------|------|-------------|
-| ctx | struct req_context * | 入参   | 请参见4.3结构体章节 |
+| ctx | struct req_context * | 入参   | 请参见[结构体章节](#结构体) |
 
 **返回值<a name="section12583712162411"></a>**
 
@@ -204,7 +204,7 @@ int ocf_invalid(struct req_context *ctx);
 
 | 参数名 | 数据类型                 | 参数类型 | 描述          |
 |-----|----------------------|------|-------------|
-| ctx | struct req_context * | 入参   | 请参见4.3结构体章节 |
+| ctx | struct req_context * | 入参   | 请参见[结构体章节](#结构体) |
 
 **返回值<a name="section12583712162411"></a>**
 
@@ -232,7 +232,7 @@ int ocf_lookup(struct req_context *cxt);
 
 | 参数名 | 数据类型                 | 参数类型 | 描述          |
 |-----|----------------------|------|-------------|
-| ctx | struct req_context * | 入参   | 请参见4.3结构体章节 |
+| ctx | struct req_context * | 入参   | 请参见[结构体章节](#结构体) |
 
 **返回值<a name="section12583712162411"></a>**
 
@@ -276,7 +276,7 @@ int ocf_poll(uint32_t io_worker_id, uint32_t max_num);
 **实现方法<a name="section182041712122310"></a>**
 
 ```c
-struct ocf_dump_info *ocf_dump_cache_core_info()；
+struct ocf_dump_info *ocf_dump_cache_core_info();
 ```
 
 **参数说明<a name="section66106413243"></a>**
@@ -297,7 +297,7 @@ struct ocf_dump_info *ocf_dump_cache_core_info()；
 **实现方法<a name="section182041712122310"></a>**
 
 ```c
-struct ocf_dump_info *ocf_dump_region_info()；
+struct ocf_dump_info *ocf_dump_region_info();
 ```
 
 **参数说明<a name="section66106413243"></a>**
@@ -318,7 +318,7 @@ ocf内部处理IO的各项计数，同步接口。
 **实现方法<a name="section182041712122310"></a>**
 
 ```c
-struct ocf_dump_info *ocf_dump_cache_stats()；
+struct ocf_dump_info *ocf_dump_cache_stats();
 ```
 
 **参数说明<a name="section66106413243"></a>**
@@ -339,7 +339,7 @@ struct ocf_dump_info *ocf_dump_cache_stats()；
 **实现方法<a name="section182041712122310"></a>**
 
 ```c
-struct ocf_dump_info *ocf_dump_status()；
+struct ocf_dump_info *ocf_dump_status();
 ```
 
 **参数说明<a name="section66106413243"></a>**
@@ -360,14 +360,14 @@ struct ocf_dump_info *ocf_dump_status()；
 **实现方法<a name="section182041712122310"></a>**
 
 ```c
-void ocf_release_dump_info(struct ocf_dump_info *info)；
+void ocf_release_dump_info(struct ocf_dump_info *info);
 ```
 
 **参数说明<a name="section66106413243"></a>**
 
 | 参数名  | 数据类型                   | 参数类型 | 描述          |
 |------|------------------------|------|-------------|
-| info | struct ocf_dump_info * | 入参   | 请参见4.3结构体章节 |
+| info | struct ocf_dump_info * | 入参   | 请参见[结构体章节](#结构体) |
 
 **返回值<a name="section12583712162411"></a>**
 
@@ -389,6 +389,6 @@ void ocf_release_dump_info(struct ocf_dump_info *info)；
 
 ## 修订记录
 
-| 发布日期  | 修改说明       |
-|-------|----------|
-| 2024-06-30 | 第一次正式发布。 |
+| 文档版本 | 发布日期  | 修改说明 |
+| ------- | -------|----------|
+| 01 | 2024-06-30 | 第一次正式发布。|
