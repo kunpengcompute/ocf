@@ -1,5 +1,7 @@
 # README<a name="EN-US_TOPIC_0000002552555187"></a>
 
+English | [简体中文](./README.md)
+
 ## Project Introduction<a name="EN-US_TOPIC_0000002551607163"></a>
 
 ### Introduction<a name="EN-US_TOPIC_0000002521150450"></a>

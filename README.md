@@ -1,5 +1,9 @@
 # README<a name="ZH-CN_TOPIC_0000002552555187"></a>
 
+简体中文 | [English](./README_EN.md)
+
+本文档介绍Ucache智能读缓存，通过I/O智能预取识别热点请求并由LRU算法淘汰冷数据以提升读性能，涵盖工作原理与基于开源ocf的集成方案，适用于需要提升读性能的开发与运维人员。
+
 ## 项目介绍<a name="ZH-CN_TOPIC_0000002551607163"></a>
 
 ### 简介<a name="ZH-CN_TOPIC_0000002521150450"></a>
@@ -13,7 +17,7 @@ Ucache智能读缓存的工作原理如下图所示。
 
 - Read Cache利用高速存储介质（如NVMe）提供数据缓存能力，维护缓存数据与主存数据的映射关系，针对缓存数据进行热点识别，并通过LRU算法淘汰冷数据，从而维持高缓存命中率。
 
-    ![](docs/zh/figures/introduction.png)
+    ![Ucache智能读缓存工作原理：应用I/O请求经DAS引擎识别预取，再由NVMe读缓存命中与LRU淘汰冷数据](docs/zh/figures/introduction.png)
 
 >![](docs/zh/public_sys-resources/icon-note.gif) **说明：**
 > 
@@ -83,4 +87,10 @@ Lava场景要在服务侧集成一个读缓存，基于ocf实现读缓存模块�
 
 ## 贡献声明<a name="ZH-CN_TOPIC_0000002551512355"></a>
 
-欢迎大家为社区做贡献，如果使用过程中有任何问题/建议，或者需要反馈特性需求和bug报告，可以提交[Issues](https://gitcode.com/boostkit/community/blob/master/docs/contributor/issue-submit.md)联系我们，具体贡献方法可参考[这里](https://gitcode.com/boostkit/community/blob/master/docs/contributor/contributing.md)。同时也欢迎大家在[讨论专区](https://gitcode.com/boostkit/community/discussions)展开讨论交流。感谢您的支持。
+欢迎大家为社区做贡献，如果使用过程中有任何问题/建议，或者需要反馈特性需求和bug报告，可以提交[Issues](https://gitcode.com/boostkit/community/blob/master/docs/contributor/issue-submit.md)联系我们，具体贡献方法可参考[贡献指南](https://gitcode.com/boostkit/community/blob/master/docs/contributor/contributing.md)。同时也欢迎大家在[讨论专区](https://gitcode.com/boostkit/community/discussions)展开讨论交流。感谢您的支持。
+
+## 修订记录
+
+| 文档版本 | 发布日期  | 修改说明 |
+| ------- | -------|----------|
+| 01 | 2024-06-30 | 第一次正式发布。|
