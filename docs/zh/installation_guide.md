@@ -35,18 +35,19 @@ Ucache智能读缓存通过I/O智能预取精准识别热点请求，并针对�
     git clone https://github.com/Open-CAS/ocf.git
     cd ocf
     git checkout d1d6d7cb5f55b616d2aa5123f84ce4ece10fdb0b
-    wget https://gitcode.com/boostkit/ocf/blob/master/ucache.patch
-    git apply ucache.patch
+    git clone https://gitcode.com/boostkit/ocf.git ocf_patch
+    git apply ocf_patch/ucache.patch --check
+    git apply ocf_patch/ucache.patch
     cd ..
     tar -zcvf lava-ocf-adaptor-1.0.0.tar.gz ocf/
     ```
 
 2. 进入`/home`目录，重新生成RPMbuild目录。
 
-   环境需要先安装rpmbuild工具：
+   环境需要先安装rpmbuild工具及依赖：
 
      ```sh
-     yum install rpm-build
+     yum install rpm-build rpmdevtools zlib-devel
      ```
 
    1. 修改`.rpmmacros`文件。
@@ -59,7 +60,7 @@ Ucache智能读缓存通过I/O智能预取精准识别热点请求，并针对�
 
         ![修改%_topdir的路径为/home/rpmbuild的操作界面截图](figures/zh-cn_image_0000002520640162.png)
 
-   3. 再次执行rpmbuild安装命令。
+   3. 执行rpmdev-setuptree初始化构建目录。
 
         ```sh
         rpmdev-setuptree
@@ -92,7 +93,7 @@ Ucache智能读缓存通过I/O智能预取精准识别热点请求，并针对�
 
     ![编译rpmbuild完成后生成的lava-ocf-adaptor rpm包文件列表截图](figures/zh-cn_image_0000002520640158.png)
 
-6. 安装rpm包。
+6. 安装rpm包，以aarch64为例。
 
     ```sh
     cd /home/rpmbuild/RPMS/aarch64/

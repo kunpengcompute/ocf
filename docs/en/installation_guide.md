@@ -38,18 +38,19 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Be
     git clone https://github.com/Open-CAS/ocf.git
     cd ocf
     git checkout d1d6d7cb5f55b616d2aa5123f84ce4ece10fdb0b
-    wget https://gitcode.com/boostkit/ocf/blob/master/ucache.patch
-    git apply ucache.patch
+    git clone https://gitcode.com/boostkit/ocf.git ocf_patch
+    git apply ocf_patch/ucache.patch --check
+    git apply ocf_patch/ucache.patch
     cd ..
     tar -zcvf lava-ocf-adaptor-1.0.0.tar.gz ocf/
     ```
 
 2. Go to the `/home` directory and create an RPM build directory.
 
-   1. Install the rpmbuild tool in the environment.
+   1. Install the RPM build tools and dependencies.
 
         ```sh
-        yum install rpm-build
+        yum install rpm-build rpmdevtools zlib-devel
         ```
 
    2. Modify the `.rpmmacros` file.
@@ -62,7 +63,7 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Be
 
         ![](figures/en-us_image_0000002520640162.png)
 
-   4. Run the `rpmbuild` installation command again.
+   4. Run `rpmdev-setuptree` to initialize the build directory.
 
         ```sh
         rpmdev-setuptree
@@ -95,7 +96,7 @@ This document provides guidance based on the Kunpeng server and openEuler OS. Be
 
     ![](figures/en-us_image_0000002520640158.png)
 
-6. Install the RPM package.
+6. Install the RPM package. The following example uses aarch64.
 
     ```sh
     cd /home/rpmbuild/RPMS/aarch64/
